@@ -31,6 +31,5 @@ GitHub Pages: push to a repo, enable Pages on the `main` branch root, and
 
 ## Before publishing
 
-- `index.html` describes version 1.1: publish it when that version is in the stores.
-- Remove `hidden` from the two Google Play badges once the Android listing is live.
+- The files in `badges/` are Apple's and Google's official store badges: don't redraw or recolour them.
 - Do not add visit, cafe or rating counts to the site.
