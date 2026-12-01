@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cupdin · A diary for every cafe you visit</title>
+<script>
+  // Invite links (cupdin.com/?ref=<short_id>) open that person's profile.
+  (function () {
+    var m = location.search.match(/[?&]ref=([a-z0-9]{5,6})(?:&|$)/i);
+    if (m) location.replace('https://share.cupdin.com/u/' + m[1].toLowerCase());
+  })();
+</script>
 <meta name="description" content="Log what you ordered and who you were with, keep a weekly streak, and share a card to your story.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
