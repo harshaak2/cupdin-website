@@ -120,7 +120,7 @@
   <div class="wrap">
     <div class="doc-eyebrow">Legal</div>
     <h1>Privacy Policy</h1>
-    <div class="doc-meta">Effective December 4, 2026 · Cupdin, an independently developed app based in India</div>
+    <div class="doc-meta">Effective December 11, 2026 · Cupdin, an independently developed app based in India</div>
     <p class="doc-lede">This explains what Cupdin collects when you log a cafe visit, why, and the choices you have. Plain language first — the specifics are below.</p>
   </div>
 </header>
@@ -144,7 +144,7 @@
     <section id="overview">
       <h2><span class="num">01</span>Overview</h2>
       <p>Cupdin is a social log for cafe visits — you record where you went, what you had, and (optionally) who with. This policy covers the personal data the Cupdin app collects, why we collect it, who can see it, and how you can control or delete it.</p>
-      <p>We built Cupdin to run on as little personal data as the product needs. There's no ad network reading your feed, and we don't sell your data — full stop.</p>
+      <p>We built Cupdin to run on as little personal data as the product needs. There's no ad network reading your feed, and we don't sell your data — full stop. We do use Meta and Google to measure whether our own ads lead to installs; what they receive is listed in the table below and in &ldquo;Install &amp; ad measurement&rdquo;.</p>
     </section>
 
     <section id="data-we-collect">
@@ -158,7 +158,8 @@
         <div class="data-row"><div class="cat" data-label="Category">Photos</div><div class="why" data-label="Includes">Any photo you attach to a visit log, chosen from your device's photo library or taken with the camera</div><div class="why" data-label="Why">To show a photo alongside your log entry, stored in Supabase Storage</div></div>
         <div class="data-row"><div class="cat" data-label="Category">City / location</div><div class="why" data-label="Includes">The city you set on your profile (e.g. Hyderabad). If you allow it, your device's location while the app is open: used on your phone to suggest nearby cafes, and sent to our servers once when you post a visit so we can check whether you are at the cafe. We keep only the result of that check (including if your device reported a simulated location) and roughly how far you were (in metres) — not your coordinates, and no history of where you've been. There is no background location tracking</div><div class="why" data-label="Why">To show you the right city feed and local cafes, suggest cafes near you, and mark visits you log on-site</div></div>
         <div class="data-row"><div class="cat" data-label="Category">Cafe search</div><div class="why" data-label="Includes">What you type in the cafe search and, if you allowed location, your location rounded to about 100 m</div><div class="why" data-label="Why">Sent to Google Places to find cafes that are not on Cupdin yet and to show how far away they are. We keep a record of how often you search, to limit abuse</div></div>
-        <div class="data-row"><div class="cat" data-label="Category">App activity</div><div class="why" data-label="Includes">When you open the share screen, which card design and destination you pick, and when you invite friends</div><div class="why" data-label="Why">To learn which features are used. Stored with your account on our own servers and deleted with it; no third-party analytics or advertising</div></div>
+        <div class="data-row"><div class="cat" data-label="Category">App activity</div><div class="why" data-label="Includes">When you open the share screen, which card design and destination you pick, and when you invite friends</div><div class="why" data-label="Why">To learn which features are used. Stored with your account on our own servers and deleted with it. A smaller set of these events (see Install &amp; ad measurement) also goes to Meta and Google</div></div>
+        <div class="data-row"><div class="cat" data-label="Category">Install &amp; ad measurement</div><div class="why" data-label="Includes">That the app was installed or opened; your device's advertising identifier (only if you allow it on iPhone, or it is not reset or deleted on Android); an app-instance identifier created by the Firebase SDK; your approximate region from your IP address; app version and basic device details; a random account number we assign you (not your name, email or phone number); and events: that you created an account, logged a visit (with how many visits you have logged, and whether a location check ran), logged a second visit (days since the first), or shared a card (and whether to an Instagram Story or another way). Never your email, phone number, name, photos, notes, cafe names or location</div><div class="why" data-label="Why">To count installs from our ads, show our ads to people likely to enjoy Cupdin, and see which parts of the app are used. Sent to Meta (Facebook / Instagram) and Google (Google Analytics for Firebase)</div></div>
         <div class="data-row"><div class="cat" data-label="Category">Social graph</div><div class="why" data-label="Includes">Who you follow, who follows you, blocked users, and companions tagged on a visit</div><div class="why" data-label="Why">To power your Following feed and friend-tagging features</div></div>
         <div class="data-row"><div class="cat" data-label="Category">Notifications</div><div class="why" data-label="Includes">If you allow notifications: a push token that identifies your app installation, whether the phone is iOS or Android, which kinds of notification you have switched on (including whether you chose to receive announcements), and your in-app notification list</div><div class="why" data-label="Why">To tell you about likes, comments, replies, being added to a visit, visits from people you follow and, only if you switch them on, announcements from Cupdin. The token is removed when you sign out or delete your account</div></div>
         <div class="data-row"><div class="cat" data-label="Category">Usage &amp; device data</div><div class="why" data-label="Includes">App version, error and crash logs, and basic device info</div><div class="why" data-label="Why">To diagnose bugs and keep the app stable</div></div>
@@ -175,6 +176,7 @@
         <li><strong>To power your profile.</strong> Visit counts, your loved-cafes ranking, and your 6-week activity chart are all computed from your own logged visits.</li>
         <li><strong>To connect you with friends.</strong> Follower/following relationships and companion-tagging use your social graph data.</li>
         <li><strong>To keep the app working and safe.</strong> Crash reports and moderation tools (like blocking and reporting) use account and usage data.</li>
+        <li><strong>To measure our ads.</strong> We send the install and activity events described above to Meta and Google so we can see which ads lead to installs and sign-ups, and so those ads can be shown to people likely to enjoy Cupdin. We do not use them to build a profile of you inside Cupdin.</li>
         <li><strong>To contact you when needed.</strong> Account-related emails only — we don't send marketing email.</li>
         <li><strong>To send notifications.</strong> If you allow them, we send push notifications about activity involving you or people you follow. A notification can show the other person's name, the cafe and the start of a comment, and may appear on your lock screen. Announcements (news, new cafes and offers from Cupdin) are sent only if you switch them on in Settings, where you can switch them off again at any time. Without that, we don't send promotional notifications.</li>
       </ul>
@@ -193,13 +195,15 @@
         <li><strong>Top visitors.</strong> If your verified, public visits to a cafe qualify, your name, avatar and visit count may appear in that cafe's Top visitors list.</li>
         <li><strong>Your profile</strong> (name, avatar, stats, loved cafes) is visible to other users of the app.</li>
       </ul>
-      <div class="callout"><strong>We do not sell personal data</strong> to advertisers or data brokers, and we don't share it with third parties for their own marketing purposes.</div>
+      <div class="callout"><strong>We do not sell personal data</strong> to advertisers or data brokers. The one thing we do share is install and ad measurement, described in this policy: limited identifiers and events go to Meta and Google, which also handle them under their own terms.</div>
       <p>We use the following service providers to operate Cupdin, each bound to process data only on our behalf:</p>
       <ul>
         <li><strong>Supabase</strong> — authentication, database, and file storage for photos and app data.</li>
         <li><strong>Google and Apple</strong> — only if you choose to sign in with them; they confirm your identity and share your name and email with us.</li>
         <li><strong>Google Places</strong> — when you search for a cafe, Google receives your search text and, if you allowed location, your location rounded to about 100 m. See <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</li>
         <li><strong>Resend</strong> — sends account emails (verification, password reset) and moderation alerts on our behalf.</li>
+        <li><strong>Meta Platforms (Facebook / Instagram)</strong> — receives install and app-activity events and, if you allow it, your device's advertising identifier, to measure and improve our ads. See <a href="https://www.facebook.com/privacy/policy/">Meta's privacy policy</a>.</li>
+        <li><strong>Google (Google Analytics for Firebase)</strong> — receives the same kind of install and activity events, an app-instance identifier and, where permitted, your advertising ID, for measurement and ad attribution. See <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</li>
         <li><strong>Cloudflare</strong> — hosts the share.cupdin.com pages that show a public visit or profile when someone opens a shared link.</li>
         <li><strong>Expo, Apple and Google</strong> — deliver push notifications. They receive your push token and the notification text (names, cafe and the start of a comment).</li>
       </ul>
@@ -218,6 +222,7 @@
         <li><strong>Edit or delete a log</strong> any time from your profile.</li>
         <li><strong>Choose who sees a log</strong> (public, followers only, or only you) when you post it, and change it later. Keep a list of people to hide your visits from in Settings, and adjust it for any single visit.</li>
         <li><strong>Control location access</strong> through your device's permission prompt. Cupdin works without it, and you can turn it off any time in your device settings.</li>
+        <li><strong>Opt out of ad measurement.</strong> On iPhone, choose &ldquo;Ask App Not to Track&rdquo; when Cupdin asks, or change it later in Settings &gt; Privacy &amp; Security &gt; Tracking &gt; Cupdin; Meta then gets no advertising identifier. On Android, delete or reset your advertising ID in Settings &gt; Privacy &gt; Ads (or Settings &gt; Google &gt; Ads). You can also manage ads in your Meta Ad Preferences and Google Ad Settings, or email us to delete your account data. Cupdin works the same either way.</li>
         <li><strong>Control notifications</strong> in Settings in the app, one kind at a time, or turn them all off in your device settings. Cupdin works without them.</li>
         <li><strong>Block or report</strong> another user directly from their profile or a log of theirs.</li>
         <li><strong>Control photo access</strong> through your device's OS-level permission prompt — Cupdin only requests your photo library or camera when you choose to add a photo.</li>
