@@ -13,7 +13,7 @@
 </script>
 <meta name="description" content="Log what you ordered and who you were with, keep a weekly streak, and share a card to your story.">
 <link rel="canonical" href="https://cupdin.com/">
-<meta name="theme-color" content="#FAF5EE">
+<meta name="theme-color" content="#FFFFFF">
 <!-- Link previews on Instagram, WhatsApp, X and iMessage. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cupdin">
@@ -28,130 +28,102 @@
 <meta name="twitter:image" content="https://cupdin.com/og.png">
 <!-- Shows Apple's "Open / Get" banner at the top in Safari on iPhone. -->
 <meta name="apple-itunes-app" content="app-id=6816623888">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Fonts load without blocking the first paint; system fonts show until they arrive. -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@500;600;700;800&display=swap"></noscript>
+<link rel="preload" href="fonts/BricolageCupdin-Title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
 <style>
-  /* Same tokens as the app (CafeSocial/src/theme/tokens.ts). */
+  /* Same tokens as the app (1.5, src/theme/tokens.ts). */
   :root {
-    --cream: #FAF5EE; --oat: #EFE6D8; --line: #E6DACB; --ink: #2B211A; --muted: #6F5F54;
-    --terracotta: #C1592A; --terracotta-dark: #A94A22; --white: #fff;
+    --white: #fff; --ink: #2B211A; --muted: #6F5F54; --soft: #F3ECE5; --hairline: #EEE4DB;
+    --terracotta: #C1592A; --fill: #BE5628; --button: #A94A22; --dark: #8F3B14; --tint: #FBE1CF;
   }
+  .coffee { --tint-k: #FBE1CF; --text-k: #8F3B14; --solid-k: #C1592A; }
+  .iced   { --tint-k: #D3E8F8; --text-k: #1B4F7E; --solid-k: #2C74B3; }
+  .matcha { --tint-k: #E2EDBB; --text-k: #44591A; --solid-k: #6C8A24; }
+  .taro   { --tint-k: #E6DBF6; --text-k: #56388A; --solid-k: #7E5BB5; }
+  .cooler { --tint-k: #FFD9E0; --text-k: #96264A; --solid-k: #D2406A; }
+  .cocoa  { --tint-k: #EBD9CF; --text-k: #5B2E1F; --solid-k: #6B3A2A; }
+  .bakery { --tint-k: #FFE7A8; --text-k: #6E4B00; --solid-k: #F2B632; }
+
   * { box-sizing: border-box; }
-  [hidden] { display: none !important; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--cream); color: var(--ink); font: 500 16px/1.55 'Manrope', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: var(--white); color: var(--ink); font: 500 16px/1.55 'Manrope', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   h1, h2, h3, p { margin: 0; }
-  h1, h2 { text-wrap: balance; }
+  h1, h2, h3 { font-family: 'Cupdin Title', system-ui, sans-serif; font-weight: 800; letter-spacing: -.025em; text-wrap: balance; }
   a { color: inherit; }
-  .serif, h1, h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  :focus-visible { outline: 3px solid var(--terracotta-dark); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  :focus-visible { outline: 3px solid var(--button); outline-offset: 3px; }
 
-  .nav { display: flex; align-items: center; justify-content: space-between; padding-top: 22px; padding-bottom: 8px; }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; padding-bottom: 8px; }
   .wordmark { height: 30px; width: auto; display: block; }
-  .nav-links { display: flex; gap: 8px; font-weight: 700; font-size: 15px; }
-  .nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; text-decoration: none; color: var(--muted); }
-  .nav-links a.cta { color: var(--terracotta-dark); }
+  .nav-links { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+  .nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; text-decoration: none; background: var(--soft); }
+  .nav-links a.cta { background: var(--button); color: var(--white); }
 
-  .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; padding-top: 40px; padding-bottom: 72px; }
-  .hero h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.08; }
-  .sub { margin-top: 20px; font-size: 18px; color: var(--muted); max-width: 46ch; }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding-top: 32px; padding-bottom: 80px; }
+  .hero h1 { font-size: clamp(42px, 6.4vw, 78px); line-height: 1.01; }
+  .sub { margin-top: 22px; font-size: 18px; line-height: 1.4; color: var(--muted); max-width: 42ch; }
   .badges { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
   .badge { display: block; height: 48px; border-radius: 8px; }
   .badge img { display: block; }
   /* Google's file has clear space built in; pull it back so both badges are 48px tall. */
   .badge.play { width: 161px; }
   .badge.play img { max-width: none; margin: -11.7px; }
-  .try { margin-top: 44px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .try { margin-top: 40px; font-size: 15px; font-weight: 700; }
   .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-  .tabs button { min-height: 46px; padding: 0 20px; border-radius: 100px; border: 1px solid var(--line); background: var(--white); color: var(--ink); font: 700 15px 'Manrope', system-ui, sans-serif; cursor: pointer; }
-  .tabs button[aria-pressed="true"] { background: var(--terracotta-dark); border-color: var(--terracotta-dark); color: var(--white); }
+  .tabs button { min-height: 46px; padding: 0 20px; border: 0; border-radius: 16px; background: var(--tint-k); color: var(--text-k); font: 600 16px 'Manrope', system-ui, sans-serif; cursor: pointer; transition: transform .14s cubic-bezier(.23,1,.32,1), background-color .18s; }
+  .tabs button:active { transform: scale(.97); }
+  .tabs button[aria-pressed="true"] { background: var(--text-k); color: var(--white); }
 
-  /* ---------- phone (HTML, not screenshots) ---------- */
-  .phone { width: 300px; max-width: 100%; margin: 0 auto; height: 590px; border-radius: 34px; border: 1px solid var(--line); background: var(--cream); box-shadow: 0 24px 60px -20px rgba(43,33,26,.35); overflow: hidden; }
-  .screen { height: 100%; padding: 18px 12px; font-size: 11px; line-height: 1.35; animation: show .28s cubic-bezier(.32,.72,0,1); }
+  .stage { border-radius: 44px; padding: 40px 24px; background: var(--tint-k); transition: background-color .25s; }
+  .phone { width: 300px; max-width: 100%; margin: 0 auto; border: 8px solid var(--ink); border-radius: 48px; overflow: hidden; background: var(--white); box-shadow: 0 28px 60px -24px rgba(43,33,26,.45); }
+  .phone img { display: block; width: 100%; height: auto; aspect-ratio: 780 / 1688; }
+  .phone img:not([hidden]) { animation: show .28s cubic-bezier(.32,.72,0,1); }
+  .phone img[hidden] { display: none; }
   @keyframes show { from { opacity: 0; transform: translateY(8px); } }
-  .screen small { display: block; color: var(--muted); font-weight: 600; font-size: 9.5px; }
-  .screen b { display: block; }
-  .center { text-align: center; }
-  .p-title { font: 600 14px 'Fraunces', serif; }
-  .p-steps { display: flex; gap: 5px; margin: 10px 0; }
-  .p-steps i { flex: 1; height: 3px; border-radius: 3px; background: var(--line); }
-  .p-steps i.on { background: var(--terracotta); }
-  .p-big { font: 600 22px 'Fraunces', serif; margin: 6px 0 12px; }
-  .p-search { padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--white); color: var(--muted); font-weight: 600; }
-  .p-label { margin: 12px 0 6px; font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .p-row { display: flex; align-items: center; gap: 10px; padding: 8px; margin-bottom: 7px; border-radius: 12px; border: 1px solid var(--line); background: var(--white); }
-  .p-row b { font-size: 12px; }
-  .p-row.dashed { background: transparent; border: 1.5px dashed var(--terracotta-dark); }
-  .p-tile { flex: none; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 9px; background: var(--oat); color: var(--terracotta-dark); font-weight: 800; font-size: 16px; }
-  .line { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .p-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-  .p-avatar { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--terracotta-dark); color: var(--cream); font-size: 17px; }
-  .p-name { font-size: 16px; }
-  .p-cal { padding: 10px 8px; border-radius: 14px; border: 1px solid var(--line); background: var(--white); }
-  .p-calbody { display: flex; gap: 4px; margin-top: 8px; }
-  .p-grid { display: grid; grid-template-columns: repeat(7, 20px); grid-auto-rows: 20px; gap: 8px 2px; }
-  .p-grid i, .p-grid em { display: flex; align-items: center; justify-content: center; border-radius: 50%; font-style: normal; font-weight: 700; font-size: 9px; }
-  .p-grid em { color: var(--muted); }
-  .p-grid i.on { background: var(--terracotta-dark); color: var(--white); }
-  .p-rail { width: 16px; height: 168px; margin-top: 28px; }
-  .p-rail .solid, .p-rail .dash { stroke: var(--terracotta); stroke-width: 2; }
-  .p-rail .dash { stroke-dasharray: 3 3; }
-  .p-actions { flex: 1; display: flex; flex-direction: column; gap: 7px; }
-  .p-actions span { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 2px; border-radius: 10px; border: 1.5px solid var(--terracotta-dark); color: var(--terracotta-dark); font-weight: 800; font-size: 8.5px; }
-  .p-streak { margin: 10px 2px; color: var(--terracotta-dark); font-weight: 700; font-size: 10px; }
-  .p-heading { font-weight: 800; font-size: 13px; margin-bottom: 7px; }
-  .screen.dark { background: #121212; color: #fff; }
-  .p-close { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: #2a2a2a; font-size: 18px; margin-bottom: 10px; }
-  .p-designs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .d { height: 200px; border-radius: 12px; border: 2px solid transparent; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; overflow: hidden; }
-  .d.sel { border-color: var(--terracotta); }
-  .checker { background: repeating-conic-gradient(#606060 0 25%, #4a4a4a 0 50%) 0 0 / 14px 14px; }
-  .stamp { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 74px; height: 74px; border-radius: 50%; border: 3px double #fff; font-size: 24px; line-height: 1; transform: rotate(-8deg); }
-  .screen .stamp small { color: #fff; font: 800 7px 'Manrope', sans-serif; }
-  .receipt { width: 100%; padding: 10px 8px; background: #FFFDF8; color: var(--ink); transform: rotate(-4deg); box-shadow: 0 6px 14px rgba(0,0,0,.35); }
-  .d.photo { align-items: flex-start; justify-content: flex-end; text-align: left; background: linear-gradient(#7a5236, #1c120d); }
-  .screen .d.photo small { color: #eee; }
-  .d.solid { background: var(--cream); color: var(--ink); align-items: flex-start; text-align: left; }
-  .d.solid .serif { font-size: 17px; }
-  .screen small.accent { color: var(--terracotta-dark); }
-  .p-targets { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 18px; text-align: center; font-weight: 700; font-size: 9px; }
-  .p-targets i { display: block; width: 40px; height: 40px; margin: 0 auto 5px; border-radius: 50%; background: #2a2a2a; overflow: hidden; }
-  .p-targets svg { display: block; width: 100%; height: 100%; }
 
-  /* ---------- below the fold ---------- */
   section { padding: 72px 0; }
-  section h2 { font-size: clamp(28px, 3.6vw, 38px); line-height: 1.18; max-width: 22ch; }
-  .alt { background: var(--oat); }
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
-  .card { padding: 26px 24px; border-radius: 20px; border: 1px solid var(--line); background: var(--white); }
-  .card h3 { font-size: 17px; font-weight: 800; }
-  .card p { margin-top: 8px; font-size: 15px; color: var(--muted); }
+  section h2 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.04; max-width: 20ch; }
+  .lede { margin-top: 16px; font-size: 18px; line-height: 1.4; color: var(--muted); max-width: 52ch; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 36px; }
+  .card { padding: 28px 24px 32px; border-radius: 28px; background: var(--tint-k); }
+  .card h3 { font-size: 30px; line-height: 1.07; color: var(--text-k); }
+  .card p { margin-top: 10px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; max-width: 760px; }
+  .chips li { list-style: none; padding: 11px 18px; border-radius: 16px; background: var(--tint-k); color: var(--text-k); font-weight: 600; }
+  .chips { padding: 0; }
+
+  .block { padding: 56px 40px 40px; border-radius: 44px; background: var(--fill); color: var(--white); }
+  .block .cards { margin-top: 36px; }
+  .block .card { background: var(--white); color: var(--ink); }
+  .block .card h3 { color: var(--dark); }
+
   .closing { text-align: center; }
+  .closing .block { background: var(--tint); color: var(--ink); padding: 72px 24px; }
   .closing h2 { margin: 0 auto; }
   .closing .badges { justify-content: center; }
-  footer { border-top: 1px solid var(--line); padding: 36px 0 48px; font-size: 14px; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--hairline); margin-top: 24px; padding: 32px 0 48px; font-size: 14px; color: var(--muted); }
   .foot { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
   .foot a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 18px; font-weight: 700; text-decoration: none; }
-
   .marks { margin-top: 18px; font-size: 12px; }
 
   @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; padding-top: 24px; }
+    .hero { grid-template-columns: 1fr; padding-top: 24px; padding-bottom: 40px; }
     .cards { grid-template-columns: 1fr; }
+    section { padding: 48px 0; }
+    .block { padding: 40px 20px 20px; border-radius: 34px; }
+    .stage { padding: 28px 16px; border-radius: 34px; }
   }
   @media (max-width: 420px) {
-    .tabs { gap: 6px; }
-    .tabs button { padding: 0 13px; font-size: 14px; }
+    .nav-links a:not(.cta) { display: none; }
+    .tabs button { padding: 0 15px; font-size: 15px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .screen { animation: none; }
+    .phone img:not([hidden]) { animation: none; }
+    .stage, .tabs button { transition: none; }
   }
 </style>
 </head>
@@ -171,83 +143,66 @@
         <a class="badge" href="https://apps.apple.com/app/id6816623888"><img src="badges/app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
         <a class="badge play" data-store="play" href="https://play.google.com/store/apps/details?id=com.cupdin.cafesocial"><img src="badges/google-play.png" alt="Get it on Google Play" width="185" height="71"></a>
       </div>
-      <p class="try" id="try">Try it: tap a step</p>
+      <p class="try" id="try">Take a look inside</p>
       <div class="tabs" role="group" aria-labelledby="try">
-        <button type="button" aria-pressed="false" aria-controls="screen-log">Log a visit</button>
-        <button type="button" aria-pressed="true" aria-controls="screen-streak">Keep a streak</button>
-        <button type="button" aria-pressed="false" aria-controls="screen-share">Share it</button>
+        <button type="button" class="coffee" aria-pressed="true" aria-controls="screen-log">Log a visit</button>
+        <button type="button" class="bakery" aria-pressed="false" aria-controls="screen-streak">Keep a streak</button>
+        <button type="button" class="iced" aria-pressed="false" aria-controls="screen-cafe">Cafe pages</button>
+        <button type="button" class="taro" aria-pressed="false" aria-controls="screen-share">Share it</button>
       </div>
     </div>
-    <div class="phone">
-        <div class="screen" id="screen-log" role="img" aria-label="Log a visit: search any cafe, three suggestions near you, and a card for adding a cafe that is missing" hidden>
-          <p class="p-title center">Log a visit</p>
-          <div class="p-steps"><i class="on"></i><i></i><i></i></div>
-          <p class="p-big">Where did you go?</p>
-          <div class="p-search">Search any cafe or restaurant</div>
-          <p class="p-label">Near you</p>
-          <div class="p-row"><span class="p-tile"><svg viewBox="0 0 24 24" class="line"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c0 1.2 1 1.3 1 2.5M12 3.5c0 1.2 1 1.3 1 2.5"/></svg></span><span><b class="serif">Blue Tokai</b><small>350 m · Jubilee Hills</small></span></div>
-          <div class="p-row"><span class="p-tile"><svg viewBox="0 0 24 24" class="line"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c0 1.2 1 1.3 1 2.5M12 3.5c0 1.2 1 1.3 1 2.5"/></svg></span><span><b class="serif">Lasthouse</b><small>1.2 km · Banjara Hills</small></span></div>
-          <div class="p-row"><span class="p-tile"><svg viewBox="0 0 24 24" class="line"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c0 1.2 1 1.3 1 2.5M12 3.5c0 1.2 1 1.3 1 2.5"/></svg></span><span><b class="serif">Third Wave</b><small>2.4 km · Madhapur</small></span></div>
-          <div class="p-row dashed"><span class="p-tile">+</span><span><b>Can't find your cafe?</b><small>Search above. Google Maps results appear as you type.</small></span></div>
-        </div>
-
-        <div class="screen" id="screen-streak" role="img" aria-label="Your profile: a month calendar with a weekly streak flame beside each week, buttons to share the calendar or profile and to invite friends, and recent visits">
-          <div class="p-head"><span class="p-avatar serif">H</span><span><b class="serif p-name">Harsha</b><small>Hyderabad</small></span></div>
-          <div class="p-cal">
-            <b class="serif">November 2026</b>
-            <div class="p-calbody">
-              <div class="p-grid"><em>M</em><em>T</em><em>W</em><em>T</em><em>F</em><em>S</em><em>S</em><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="">1</i><i class="">2</i><i class="on">3</i><i class="">4</i><i class="on">5</i><i class="">6</i><i class="">7</i><i class="on">8</i><i class="">9</i><i class="on">10</i><i class="">11</i><i class="">12</i><i class="">13</i><i class="on">14</i><i class="">15</i><i class="">16</i><i class="on">17</i><i class="">18</i><i class="on">19</i><i class="">20</i><i class="">21</i><i class="on">22</i><i class="">23</i><i class="on">24</i><i class="">25</i><i class="on">26</i><i class="">27</i><i class="">28</i><i class="">29</i><i class="">30</i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
-              <svg class="p-rail" viewBox="0 0 16 168"><g transform="translate(0 2) scale(.667)"><path d="M12 2.5c.5 3.2 2.3 4.7 3.9 6.4 1.7 1.8 3.1 3.7 3.1 6.3a7 7 0 0 1-14 0c0-2.1.9-3.7 2.2-5 .2 1.4.9 2.4 2 2.9C8.8 9.4 10 5.2 12 2.5z" fill="none" stroke="#C9BBAB" stroke-width="1.8"/></g><line x1="8" x2="8" y1="46" y2="58" class="solid"/><g transform="translate(0 30) scale(.667)"><path d="M12 2.5c.5 3.2 2.3 4.7 3.9 6.4 1.7 1.8 3.1 3.7 3.1 6.3a7 7 0 0 1-14 0c0-2.1.9-3.7 2.2-5 .2 1.4.9 2.4 2 2.9C8.8 9.4 10 5.2 12 2.5z" fill="#C1592A"/><path d="M12 20.2c-1.8 0-3-1.2-3-2.8 0-1.9 1.8-2.8 2.6-4.4 1.9 1.3 3.4 2.7 3.4 4.5 0 1.6-1.2 2.7-3 2.7z" fill="#FAF5EE"/></g><line x1="8" x2="8" y1="74" y2="86" class="solid"/><g transform="translate(0 58) scale(.667)"><path d="M12 2.5c.5 3.2 2.3 4.7 3.9 6.4 1.7 1.8 3.1 3.7 3.1 6.3a7 7 0 0 1-14 0c0-2.1.9-3.7 2.2-5 .2 1.4.9 2.4 2 2.9C8.8 9.4 10 5.2 12 2.5z" fill="#C1592A"/><path d="M12 20.2c-1.8 0-3-1.2-3-2.8 0-1.9 1.8-2.8 2.6-4.4 1.9 1.3 3.4 2.7 3.4 4.5 0 1.6-1.2 2.7-3 2.7z" fill="#FAF5EE"/></g><line x1="8" x2="8" y1="102" y2="114" class="solid"/><g transform="translate(0 86) scale(.667)"><path d="M12 2.5c.5 3.2 2.3 4.7 3.9 6.4 1.7 1.8 3.1 3.7 3.1 6.3a7 7 0 0 1-14 0c0-2.1.9-3.7 2.2-5 .2 1.4.9 2.4 2 2.9C8.8 9.4 10 5.2 12 2.5z" fill="#C1592A"/><path d="M12 20.2c-1.8 0-3-1.2-3-2.8 0-1.9 1.8-2.8 2.6-4.4 1.9 1.3 3.4 2.7 3.4 4.5 0 1.6-1.2 2.7-3 2.7z" fill="#FAF5EE"/></g><line x1="8" x2="8" y1="130" y2="142" class="dash"/><g transform="translate(0 114) scale(.667)"><path d="M12 2.5c.5 3.2 2.3 4.7 3.9 6.4 1.7 1.8 3.1 3.7 3.1 6.3a7 7 0 0 1-14 0c0-2.1.9-3.7 2.2-5 .2 1.4.9 2.4 2 2.9C8.8 9.4 10 5.2 12 2.5z" fill="#C1592A"/><path d="M12 20.2c-1.8 0-3-1.2-3-2.8 0-1.9 1.8-2.8 2.6-4.4 1.9 1.3 3.4 2.7 3.4 4.5 0 1.6-1.2 2.7-3 2.7z" fill="#FAF5EE"/></g><g transform="translate(0 142) scale(.667)"><path d="M12 2.5c.5 3.2 2.3 4.7 3.9 6.4 1.7 1.8 3.1 3.7 3.1 6.3a7 7 0 0 1-14 0c0-2.1.9-3.7 2.2-5 .2 1.4.9 2.4 2 2.9C8.8 9.4 10 5.2 12 2.5z" fill="none" stroke="#C9BBAB" stroke-width="1.8"/></g></svg>
-              <div class="p-actions"><span>Share calendar</span><span>Share profile</span><span>Invite friends</span></div>
-            </div>
-          </div>
-          <p class="p-streak">4-week streak. Keep it going: log a visit this week.</p>
-          <p class="p-heading">Recent visits</p>
-          <div class="p-row"><span class="p-tile"><svg viewBox="0 0 24 24" class="line"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c0 1.2 1 1.3 1 2.5M12 3.5c0 1.2 1 1.3 1 2.5"/></svg></span><span><b class="serif">Blue Tokai</b><small>Flat white, almond croissant · 2d ago</small></span></div>
-          <div class="p-row"><span class="p-tile"><svg viewBox="0 0 24 24" class="line"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c0 1.2 1 1.3 1 2.5M12 3.5c0 1.2 1 1.3 1 2.5"/></svg></span><span><b class="serif">Lasthouse</b><small>Cold brew · 5d ago</small></span></div>
-        </div>
-
-        <div class="screen dark" id="screen-share" role="img" aria-label="Share sheet: choose a cafe stamp, receipt, photo or cream card, then send it to Instagram, Snapchat, the clipboard or your photos" hidden>
-          <span class="p-close">×</span>
-          <div class="p-designs">
-            <div class="d checker sel"><span class="stamp serif">26<small>NOV 2026</small></span><b class="serif">Flat white<br>Almond croissant</b></div>
-            <div class="d checker"><span class="receipt"><b>cupdin</b><b class="serif">Blue Tokai</b><small>Flat white ····· 1</small><small>Croissant ····· 1</small></span></div>
-            <div class="d photo"><b class="serif">Blue Tokai</b><small>Flat white · Almond croissant</small></div>
-            <div class="d solid"><small>Harsha's visit to</small><b class="serif">Blue Tokai</b><small class="accent">Flat white · Almond croissant</small></div>
-          </div>
-          <div class="p-targets"><span><i><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="instagram" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="48" height="48" fill="url(#instagram)"/><path fill="#fff" transform="translate(11 11) scale(1.0833)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></i>Instagram</span><span><i><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#FFFC00"/><path fill="#fff" stroke="#000" stroke-width=".9" stroke-linejoin="round" transform="translate(9 9) scale(1.25)" d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z"/></svg></i>Snapchat</span><span><i></i>Copy</span><span><i></i>Save</span></div>
-        </div>
+    <div class="stage coffee" id="stage">
+      <div class="phone">
+        <img id="screen-log" src="screens/log.webp" width="600" height="1298" alt="Checking in: your usual order, then the cafe's menu as chips coloured by drink and food">
+        <img id="screen-streak" src="screens/streak.webp" width="600" height="1298" alt="A profile with a 6-week streak and a month calendar coloured by what was ordered" hidden>
+        <img id="screen-cafe" src="screens/cafe.webp" width="600" height="1298" alt="A cafe page with a photo, a Log a visit button, what you have had there and the menu" hidden>
+        <img id="screen-share" src="screens/share.webp" width="600" height="1298" alt="Sharing a visit: choose a card design, then send it to Instagram or Snapchat, or save it" hidden>
+      </div>
     </div>
   </div>
 
-  <section class="alt">
+  <section>
     <div class="wrap">
       <h2>From "great coffee" to a memory you can find again.</h2>
       <div class="cards">
-        <div class="card"><h3>Find the cafe</h3><p>Pick one near you, or search any cafe or restaurant.</p></div>
-        <div class="card"><h3>Tap what you had</h3><p>Choose from the menu, or type what you ordered.</p></div>
-        <div class="card"><h3>Post it your way</h3><p>Add a photo, tag who you were with, and choose who sees it.</p></div>
+        <div class="card coffee"><h3>Find the cafe</h3><p>Pick one near you, or search any cafe or restaurant.</p></div>
+        <div class="card matcha"><h3>Tap what you had</h3><p>Choose from the menu, or type what you ordered.</p></div>
+        <div class="card taro"><h3>Post it your way</h3><p>Add a photo, tag who you were with, and choose who sees it.</p></div>
       </div>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <h2>A quiet record of your year in cafes.</h2>
-      <div class="cards">
-        <div class="card"><h3>Weekly streaks</h3><p>One visit a week, Monday to Sunday, keeps your streak going.</p></div>
-        <div class="card"><h3>Cards for your story</h3><p>Stamps, receipts and calendars made from your own visits.</p></div>
-        <div class="card"><h3>Your audience, your call</h3><p>Public, followers only or only you, and hide a visit from anyone.</p></div>
+      <h2>Every order has its colour.</h2>
+      <p class="lede">Coffee, matcha, a shake or a croissant: your visits and your calendar take the colour of what you had.</p>
+      <ul class="chips">
+        <li class="coffee">Flat White</li><li class="iced">Cold Brew</li><li class="matcha">Matcha Latte</li><li class="cooler">Hibiscus Cooler</li><li class="taro">Taro Milk Tea</li><li class="cocoa">Hot Chocolate</li><li class="bakery">Almond Croissant</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="block">
+        <h2>A quiet record of your year in cafes.</h2>
+        <div class="cards">
+          <div class="card"><h3>Weekly streaks</h3><p>One visit a week, Monday to Sunday, keeps your streak going.</p></div>
+          <div class="card"><h3>Cards for your story</h3><p>Stamps, receipts and calendars made from your own visits.</p></div>
+          <div class="card"><h3>Your audience, your call</h3><p>Public, followers only or only you, and hide a visit from anyone.</p></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="alt closing">
+  <section class="closing">
     <div class="wrap">
-      <h2>Your next cafe visit is worth logging.</h2>
-      <div class="badges">
-        <a class="badge" href="https://apps.apple.com/app/id6816623888"><img src="badges/app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
-        <a class="badge play" data-store="play" href="https://play.google.com/store/apps/details?id=com.cupdin.cafesocial"><img src="badges/google-play.png" alt="Get it on Google Play" width="185" height="71"></a>
+      <div class="block">
+        <h2>Your next cafe visit is worth logging.</h2>
+        <div class="badges">
+          <a class="badge" href="https://apps.apple.com/app/id6816623888"><img src="badges/app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
+          <a class="badge play" data-store="play" href="https://play.google.com/store/apps/details?id=com.cupdin.cafesocial"><img src="badges/google-play.png" alt="Get it on Google Play" width="185" height="71"></a>
+        </div>
       </div>
     </div>
   </section>
@@ -270,6 +225,7 @@
         other.setAttribute('aria-pressed', String(on));
         document.getElementById(other.getAttribute('aria-controls')).hidden = !on;
       });
+      document.getElementById('stage').className = 'stage ' + tab.className;
     });
   });
 </script>

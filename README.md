@@ -4,7 +4,8 @@ Marketing site and legal pages for **Cupdin**, a cafe-visit social app.
 
 Static HTML, no build step — visual system matches the app's own design tokens
 (`CafeSocial/src/theme/tokens.ts`: cream `#FAF5EE`, ink `#2B211A`,
-terracotta `#A94A22` / `#C1592A`; Fraunces + Manrope).
+terracotta `#A94A22` / `#C1592A`; Bricolage Grotesque titles + Manrope, self-hosted in `fonts/`, set up in `fonts.css`).
+App screenshots are in `screens/`.
 
 ## Pages
 

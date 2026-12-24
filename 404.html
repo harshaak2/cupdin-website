@@ -11,42 +11,13 @@
     }
   })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="/fonts.css">
 <style>
 
   :root {
-    --cream: #FAF5EE;
-    --espresso: #2B211A;
-    --terracotta: #C1592A;
-    --sage: #7C8F6B;
-    --gold: #D9A441;
-    --oat: #EFE6D8;
-    --taupe: #B9AA9B;
-    --text-secondary: #6F5F54;
-    --text-muted: #6F5F54;
-    --text-faint: #9c8f7a;
-
-    --bg: var(--cream);
-    --ink: var(--espresso);
-    --surface: var(--oat);
-    --surface-2: #ffffff;
-    --border: rgba(43,33,26,0.10);
-    --accent: var(--terracotta);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #211812; --ink: #F5EEE4; --surface: #2c2119; --surface-2: #33261c;
-      --border: rgba(245,238,228,0.10);
-      --text-secondary: #cbb9a7; --text-muted: #a5927e; --text-faint: #8f7d6a;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #211812; --ink: #F5EEE4; --surface: #2c2119; --surface-2: #33261c;
-    --border: rgba(245,238,228,0.10);
-    --text-secondary: #cbb9a7; --text-muted: #a5927e; --text-faint: #8f7d6a;
+    --espresso: #2B211A; --terracotta: #A94A22; --taupe: #CBBFB4; --cream: #fff;
+    --text-secondary: #6F5F54; --text-muted: #6F5F54; --text-faint: #6F5F54;
+    --bg: #fff; --ink: #2B211A; --surface: #F6F1EC; --surface-2: #fff; --border: #EEE4DB; --accent: #A94A22;
   }
 
   * { box-sizing: border-box; }
@@ -224,12 +195,13 @@
 
   footer { padding: 28px 0 40px; border-top: 1px solid var(--border); }
   .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--text-faint); font-family: 'Manrope', system-ui, sans-serif; }
-  h1, h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; }
+  h1, h2 { font-family: 'Cupdin Title', system-ui, sans-serif; font-weight: 800; letter-spacing: -.025em; }
+  .brand .wordmark { height: 26px; width: auto; display: block; }
 </style>
 
 <nav class="nav">
   <div class="nav-inner">
-    <a class="brand" href="index.html"><span class="brand-mark">C</span>Cupdin</a>
+    <a class="brand" href="index.html" aria-label="Cupdin home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="80 -1530 6480.0 2010" class="wordmark" role="img" aria-label="Cupdin"><path d="M616.0 30.0Q448.0 30.0 328.0 -45.0Q208.0 -120.0 144.0 -249.0Q80.0 -378.0 80.0 -540.0Q80.0 -704.0 146.5 -833.0Q213.0 -962.0 334.0 -1036.0Q455.0 -1110.0 620.0 -1110.0Q811.0 -1110.0 940.5 -1013.5Q1070.0 -917.0 1106.0 -750.0L834.0 -678.0Q810.0 -762.0 750.5 -809.0Q691.0 -856.0 616.0 -856.0Q530.0 -856.0 475.0 -814.5Q420.0 -773.0 394.0 -701.5Q368.0 -630.0 368.0 -540.0Q368.0 -399.0 430.5 -311.5Q493.0 -224.0 616.0 -224.0Q708.0 -224.0 756.0 -266.0Q804.0 -308.0 828.0 -386.0L1106.0 -328.0Q1060.0 -156.0 932.0 -63.0Q804.0 30.0 616.0 30.0Z" fill="#2B211A"/><path d="M1684.0 32.0Q1557.0 32.0 1477.0 -11.0Q1397.0 -54.0 1352.5 -120.0Q1308.0 -186.0 1289.0 -257.5Q1270.0 -329.0 1266.0 -388.0Q1262.0 -447.0 1262.0 -474.0V-1080.0H1538.0V-570.0Q1538.0 -533.0 1542.0 -475.5Q1546.0 -418.0 1567.0 -360.0Q1588.0 -302.0 1635.5 -263.0Q1683.0 -224.0 1770.0 -224.0Q1805.0 -224.0 1845.0 -235.0Q1885.0 -246.0 1920.0 -277.5Q1955.0 -309.0 1977.5 -370.5Q2000.0 -432.0 2000.0 -532.0V-1080.0H2274.0V0.0H2034.0V-111.0Q1997.0 -69.0 1948.0 -37.0Q1843.0 32.0 1684.0 32.0Z" fill="#2B211A"/><path d="M3060.0 30.0Q2907.0 30.0 2802.0 -38.0V480.0H2528.0V-1080.0H2768.0V-1021.0Q2777.0 -1028.0 2787.0 -1035.0Q2892.0 -1110.0 3046.0 -1110.0Q3201.0 -1110.0 3316.0 -1036.0Q3431.0 -962.0 3494.5 -833.5Q3558.0 -705.0 3558.0 -540.0Q3558.0 -378.0 3495.5 -249.0Q3433.0 -120.0 3321.0 -45.0Q3209.0 30.0 3060.0 30.0ZM3016.0 -212.0Q3104.0 -212.0 3160.0 -256.0Q3216.0 -300.0 3243.0 -374.5Q3270.0 -449.0 3270.0 -540.0Q3270.0 -630.0 3242.0 -704.5Q3214.0 -779.0 3155.5 -823.5Q3097.0 -868.0 3006.0 -868.0Q2921.0 -868.0 2868.5 -827.0Q2816.0 -786.0 2792.0 -712.0Q2768.0 -638.0 2768.0 -540.0Q2768.0 -442.0 2792.0 -368.0Q2816.0 -294.0 2870.5 -253.0Q2925.0 -212.0 3016.0 -212.0Z" fill="#2B211A"/><path d="M4192.0 30.0Q4043.0 30.0 3931.0 -45.0Q3819.0 -120.0 3756.5 -249.0Q3694.0 -378.0 3694.0 -540.0Q3694.0 -705.0 3757.5 -833.5Q3821.0 -962.0 3936.0 -1036.0Q4051.0 -1110.0 4206.0 -1110.0Q4349.0 -1110.0 4450.0 -1045.0V-1440.0H4724.0V0.0H4484.0V-62.0Q4473.0 -53.0 4461.0 -45.0Q4353.0 30.0 4192.0 30.0ZM4236.0 -212.0Q4327.0 -212.0 4381.5 -253.0Q4436.0 -294.0 4460.0 -368.0Q4484.0 -442.0 4484.0 -540.0Q4484.0 -638.0 4460.0 -712.0Q4436.0 -786.0 4383.5 -827.0Q4331.0 -868.0 4246.0 -868.0Q4155.0 -868.0 4096.5 -823.5Q4038.0 -779.0 4010.0 -704.5Q3982.0 -630.0 3982.0 -540.0Q3982.0 -449.0 4009.0 -374.5Q4036.0 -300.0 4092.0 -256.0Q4148.0 -212.0 4236.0 -212.0Z" fill="#2B211A"/><path d="M5000.0 0.0V-1080.0H5272.0V0.0Z" fill="#2B211A"/><path d="M6284.0 0.0V-510.0Q6284.0 -547.0 6280.0 -604.5Q6276.0 -662.0 6255.0 -720.0Q6234.0 -778.0 6186.5 -817.0Q6139.0 -856.0 6052.0 -856.0Q6017.0 -856.0 5977.0 -845.0Q5937.0 -834.0 5902.0 -802.5Q5867.0 -771.0 5844.5 -710.0Q5822.0 -649.0 5822.0 -548.0V0.0H5546.0V-1080.0H5788.0V-969.0Q5825.0 -1011.0 5875.0 -1043.0Q5979.0 -1112.0 6138.0 -1112.0Q6265.0 -1112.0 6345.0 -1069.0Q6425.0 -1026.0 6469.5 -960.0Q6514.0 -894.0 6533.0 -822.5Q6552.0 -751.0 6556.0 -692.0Q6560.0 -633.0 6560.0 -606.0V0.0Z" fill="#2B211A"/><circle cx="5136.0" cy="-1350.0" r="150" fill="#C1592A"/></svg></a>
     <div class="nav-links">
       <a href="index.html">Home</a>
       <a href="privacy.html">Privacy</a>
