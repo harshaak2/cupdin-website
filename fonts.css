@@ -1,3 +1,4 @@
 /* The app's own fonts (1.5), served from this site. Open Font License: fonts/OFL.txt */
 @font-face { font-family: 'Cupdin Title'; src: url('fonts/BricolageCupdin-Title.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Cupdin Poster'; src: url('fonts/BricolageCupdin-Poster.woff2') format('woff2'); font-weight: 800; font-display: swap; }
 @font-face { font-family: 'Manrope'; src: url('fonts/Manrope.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }

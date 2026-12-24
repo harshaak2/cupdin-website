@@ -2,18 +2,33 @@
 
 Marketing site and legal pages for **Cupdin**, a cafe-visit social app.
 
-Static HTML, no build step — visual system matches the app's own design tokens
-(`CafeSocial/src/theme/tokens.ts`: cream `#FAF5EE`, ink `#2B211A`,
-terracotta `#A94A22` / `#C1592A`; Bricolage Grotesque titles + Manrope, self-hosted in `fonts/`, set up in `fonts.css`).
-App screenshots are in `screens/`.
+Static HTML, CSS and JavaScript with no build step and no libraries. Colours are the app's own
+(`CafeSocial-1.5/src/theme/tokens.ts`); Bricolage Grotesque headlines and titles with Manrope body text,
+self-hosted in `fonts/` and set up in `fonts.css`.
 
 ## Pages
 
 | File | Purpose |
 |---|---|
-| `index.html` | Landing page |
+| `index.html` | Home page. Forwards `?ref=` invite links first |
+| `home.css`, `home.js` | Styles and behaviour for the home page only |
+| `scroll.css`, `scroll.js` | Scroll motion on the home page. Delete their two lines in `index.html` to remove it |
 | `privacy.html` | Privacy Policy |
 | `terms.html` | Terms & Conditions |
+| `404.html` | Forwards profile links (`cupdin.com/<id>`) |
+| `get/` | Sends visitors to their app store |
+
+Never add a page or folder whose name is just 5 or 6 letters or digits: it would hide a profile link.
+
+## Assets
+
+| Folder | Contents |
+|---|---|
+| `screens/` | App screenshots |
+| `cards/` | The seven share cards |
+| `brand/` | Wordmarks |
+| `badges/` | Official store badges |
+| `fonts/` | Self-hosted fonts and their licence |
 
 ## Local preview
 

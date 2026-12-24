@@ -10,10 +10,12 @@
     var m = location.search.match(/[?&]ref=([a-z0-9]{5,6})(?:&|$)/i);
     if (m) location.replace('https://share.cupdin.com/u/' + m[1].toLowerCase());
   })();
+  // The interactive layout only applies when scripts run. Without them the page is plain and complete.
+  document.documentElement.classList.add('js');
 </script>
 <meta name="description" content="Log what you ordered and who you were with, keep a weekly streak, and share a card to your story.">
 <link rel="canonical" href="https://cupdin.com/">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#B9521F">
 <!-- Link previews on Instagram, WhatsApp, X and iMessage. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cupdin">
@@ -28,206 +30,180 @@
 <meta name="twitter:image" content="https://cupdin.com/og.png">
 <!-- Shows Apple's "Open / Get" banner at the top in Safari on iPhone. -->
 <meta name="apple-itunes-app" content="app-id=6816623888">
-<link rel="preload" href="fonts/BricolageCupdin-Title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/BricolageCupdin-Poster.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
-<style>
-  /* Same tokens as the app (1.5, src/theme/tokens.ts). */
-  :root {
-    --white: #fff; --ink: #2B211A; --muted: #6F5F54; --soft: #F3ECE5; --hairline: #EEE4DB;
-    --terracotta: #C1592A; --fill: #BE5628; --button: #A94A22; --dark: #8F3B14; --tint: #FBE1CF;
-  }
-  .coffee { --tint-k: #FBE1CF; --text-k: #8F3B14; --solid-k: #C1592A; }
-  .iced   { --tint-k: #D3E8F8; --text-k: #1B4F7E; --solid-k: #2C74B3; }
-  .matcha { --tint-k: #E2EDBB; --text-k: #44591A; --solid-k: #6C8A24; }
-  .taro   { --tint-k: #E6DBF6; --text-k: #56388A; --solid-k: #7E5BB5; }
-  .cooler { --tint-k: #FFD9E0; --text-k: #96264A; --solid-k: #D2406A; }
-  .cocoa  { --tint-k: #EBD9CF; --text-k: #5B2E1F; --solid-k: #6B3A2A; }
-  .bakery { --tint-k: #FFE7A8; --text-k: #6E4B00; --solid-k: #F2B632; }
-
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--white); color: var(--ink); font: 500 16px/1.55 'Manrope', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  h1, h2, h3, p { margin: 0; }
-  h1, h2, h3 { font-family: 'Cupdin Title', system-ui, sans-serif; font-weight: 800; letter-spacing: -.025em; text-wrap: balance; }
-  a { color: inherit; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-  :focus-visible { outline: 3px solid var(--button); outline-offset: 3px; }
-
-  .nav { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; padding-bottom: 8px; }
-  .wordmark { height: 30px; width: auto; display: block; }
-  .nav-links { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
-  .nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; text-decoration: none; background: var(--soft); }
-  .nav-links a.cta { background: var(--button); color: var(--white); }
-
-  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding-top: 32px; padding-bottom: 80px; }
-  .hero h1 { font-size: clamp(42px, 6.4vw, 78px); line-height: 1.01; }
-  .sub { margin-top: 22px; font-size: 18px; line-height: 1.4; color: var(--muted); max-width: 42ch; }
-  .badges { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-  .badge { display: block; height: 48px; border-radius: 8px; }
-  .badge img { display: block; }
-  /* Google's file has clear space built in; pull it back so both badges are 48px tall. */
-  .badge.play { width: 161px; }
-  .badge.play img { max-width: none; margin: -11.7px; }
-  .try { margin-top: 40px; font-size: 15px; font-weight: 700; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-  .tabs button { min-height: 46px; padding: 0 20px; border: 0; border-radius: 16px; background: var(--tint-k); color: var(--text-k); font: 600 16px 'Manrope', system-ui, sans-serif; cursor: pointer; transition: transform .14s cubic-bezier(.23,1,.32,1), background-color .18s; }
-  .tabs button:active { transform: scale(.97); }
-  .tabs button[aria-pressed="true"] { background: var(--text-k); color: var(--white); }
-
-  .stage { border-radius: 44px; padding: 40px 24px; background: var(--tint-k); transition: background-color .25s; }
-  .phone { width: 300px; max-width: 100%; margin: 0 auto; border: 8px solid var(--ink); border-radius: 48px; overflow: hidden; background: var(--white); box-shadow: 0 28px 60px -24px rgba(43,33,26,.45); }
-  .phone img { display: block; width: 100%; height: auto; aspect-ratio: 780 / 1688; }
-  .phone img:not([hidden]) { animation: show .28s cubic-bezier(.32,.72,0,1); }
-  .phone img[hidden] { display: none; }
-  @keyframes show { from { opacity: 0; transform: translateY(8px); } }
-
-  section { padding: 72px 0; }
-  section h2 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.04; max-width: 20ch; }
-  .lede { margin-top: 16px; font-size: 18px; line-height: 1.4; color: var(--muted); max-width: 52ch; }
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 36px; }
-  .card { padding: 28px 24px 32px; border-radius: 28px; background: var(--tint-k); }
-  .card h3 { font-size: 30px; line-height: 1.07; color: var(--text-k); }
-  .card p { margin-top: 10px; }
-
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; max-width: 760px; }
-  .chips li { list-style: none; padding: 11px 18px; border-radius: 16px; background: var(--tint-k); color: var(--text-k); font-weight: 600; }
-  .chips { padding: 0; }
-
-  .block { padding: 56px 40px 40px; border-radius: 44px; background: var(--fill); color: var(--white); }
-  .block .cards { margin-top: 36px; }
-  .block .card { background: var(--white); color: var(--ink); }
-  .block .card h3 { color: var(--dark); }
-
-  .closing { text-align: center; }
-  .closing .block { background: var(--tint); color: var(--ink); padding: 72px 24px; }
-  .closing h2 { margin: 0 auto; }
-  .closing .badges { justify-content: center; }
-
-  footer { border-top: 1px solid var(--hairline); margin-top: 24px; padding: 32px 0 48px; font-size: 14px; color: var(--muted); }
-  .foot { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
-  .foot a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 18px; font-weight: 700; text-decoration: none; }
-  .marks { margin-top: 18px; font-size: 12px; }
-
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; padding-top: 24px; padding-bottom: 40px; }
-    .cards { grid-template-columns: 1fr; }
-    section { padding: 48px 0; }
-    .block { padding: 40px 20px 20px; border-radius: 34px; }
-    .stage { padding: 28px 16px; border-radius: 34px; }
-  }
-  @media (max-width: 420px) {
-    .nav-links a:not(.cta) { display: none; }
-    .tabs button { padding: 0 15px; font-size: 15px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .phone img:not([hidden]) { animation: none; }
-    .stage, .tabs button { transition: none; }
-  }
-</style>
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="scroll.css">
 </head>
 <body>
 
-<header class="wrap nav">
-  <a href="/" aria-label="Cupdin home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="80 -1530 6480.0 2010" class="wordmark" role="img" aria-label="Cupdin"><path d="M616.0 30.0Q448.0 30.0 328.0 -45.0Q208.0 -120.0 144.0 -249.0Q80.0 -378.0 80.0 -540.0Q80.0 -704.0 146.5 -833.0Q213.0 -962.0 334.0 -1036.0Q455.0 -1110.0 620.0 -1110.0Q811.0 -1110.0 940.5 -1013.5Q1070.0 -917.0 1106.0 -750.0L834.0 -678.0Q810.0 -762.0 750.5 -809.0Q691.0 -856.0 616.0 -856.0Q530.0 -856.0 475.0 -814.5Q420.0 -773.0 394.0 -701.5Q368.0 -630.0 368.0 -540.0Q368.0 -399.0 430.5 -311.5Q493.0 -224.0 616.0 -224.0Q708.0 -224.0 756.0 -266.0Q804.0 -308.0 828.0 -386.0L1106.0 -328.0Q1060.0 -156.0 932.0 -63.0Q804.0 30.0 616.0 30.0Z" fill="#2B211A"/><path d="M1684.0 32.0Q1557.0 32.0 1477.0 -11.0Q1397.0 -54.0 1352.5 -120.0Q1308.0 -186.0 1289.0 -257.5Q1270.0 -329.0 1266.0 -388.0Q1262.0 -447.0 1262.0 -474.0V-1080.0H1538.0V-570.0Q1538.0 -533.0 1542.0 -475.5Q1546.0 -418.0 1567.0 -360.0Q1588.0 -302.0 1635.5 -263.0Q1683.0 -224.0 1770.0 -224.0Q1805.0 -224.0 1845.0 -235.0Q1885.0 -246.0 1920.0 -277.5Q1955.0 -309.0 1977.5 -370.5Q2000.0 -432.0 2000.0 -532.0V-1080.0H2274.0V0.0H2034.0V-111.0Q1997.0 -69.0 1948.0 -37.0Q1843.0 32.0 1684.0 32.0Z" fill="#2B211A"/><path d="M3060.0 30.0Q2907.0 30.0 2802.0 -38.0V480.0H2528.0V-1080.0H2768.0V-1021.0Q2777.0 -1028.0 2787.0 -1035.0Q2892.0 -1110.0 3046.0 -1110.0Q3201.0 -1110.0 3316.0 -1036.0Q3431.0 -962.0 3494.5 -833.5Q3558.0 -705.0 3558.0 -540.0Q3558.0 -378.0 3495.5 -249.0Q3433.0 -120.0 3321.0 -45.0Q3209.0 30.0 3060.0 30.0ZM3016.0 -212.0Q3104.0 -212.0 3160.0 -256.0Q3216.0 -300.0 3243.0 -374.5Q3270.0 -449.0 3270.0 -540.0Q3270.0 -630.0 3242.0 -704.5Q3214.0 -779.0 3155.5 -823.5Q3097.0 -868.0 3006.0 -868.0Q2921.0 -868.0 2868.5 -827.0Q2816.0 -786.0 2792.0 -712.0Q2768.0 -638.0 2768.0 -540.0Q2768.0 -442.0 2792.0 -368.0Q2816.0 -294.0 2870.5 -253.0Q2925.0 -212.0 3016.0 -212.0Z" fill="#2B211A"/><path d="M4192.0 30.0Q4043.0 30.0 3931.0 -45.0Q3819.0 -120.0 3756.5 -249.0Q3694.0 -378.0 3694.0 -540.0Q3694.0 -705.0 3757.5 -833.5Q3821.0 -962.0 3936.0 -1036.0Q4051.0 -1110.0 4206.0 -1110.0Q4349.0 -1110.0 4450.0 -1045.0V-1440.0H4724.0V0.0H4484.0V-62.0Q4473.0 -53.0 4461.0 -45.0Q4353.0 30.0 4192.0 30.0ZM4236.0 -212.0Q4327.0 -212.0 4381.5 -253.0Q4436.0 -294.0 4460.0 -368.0Q4484.0 -442.0 4484.0 -540.0Q4484.0 -638.0 4460.0 -712.0Q4436.0 -786.0 4383.5 -827.0Q4331.0 -868.0 4246.0 -868.0Q4155.0 -868.0 4096.5 -823.5Q4038.0 -779.0 4010.0 -704.5Q3982.0 -630.0 3982.0 -540.0Q3982.0 -449.0 4009.0 -374.5Q4036.0 -300.0 4092.0 -256.0Q4148.0 -212.0 4236.0 -212.0Z" fill="#2B211A"/><path d="M5000.0 0.0V-1080.0H5272.0V0.0Z" fill="#2B211A"/><path d="M6284.0 0.0V-510.0Q6284.0 -547.0 6280.0 -604.5Q6276.0 -662.0 6255.0 -720.0Q6234.0 -778.0 6186.5 -817.0Q6139.0 -856.0 6052.0 -856.0Q6017.0 -856.0 5977.0 -845.0Q5937.0 -834.0 5902.0 -802.5Q5867.0 -771.0 5844.5 -710.0Q5822.0 -649.0 5822.0 -548.0V0.0H5546.0V-1080.0H5788.0V-969.0Q5825.0 -1011.0 5875.0 -1043.0Q5979.0 -1112.0 6138.0 -1112.0Q6265.0 -1112.0 6345.0 -1069.0Q6425.0 -1026.0 6469.5 -960.0Q6514.0 -894.0 6533.0 -822.5Q6552.0 -751.0 6556.0 -692.0Q6560.0 -633.0 6560.0 -606.0V0.0Z" fill="#2B211A"/><circle cx="5136.0" cy="-1350.0" r="150" fill="#C1592A"/></svg></a>
-  <nav class="nav-links"><a href="privacy.html">Privacy</a><a class="cta" href="#get">Get the app</a></nav>
-</header>
+<!-- Shapes used more than once. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="200 200 620 620"><path d="M651.4 343.5A220 220 0 1 0 651.4 680.5" fill="none" stroke="currentColor" stroke-width="115" stroke-linecap="round"/><circle cx="730" cy="512" r="63" fill="currentColor"/></symbol>
+  <symbol id="flame" viewBox="0 0 24 24"><path d="M12 2.5c.5 3.2 2.3 4.7 3.9 6.4 1.7 1.8 3.1 3.7 3.1 6.3a7 7 0 0 1-14 0c0-2.1.9-3.7 2.2-5 .2 1.4.9 2.4 2 2.900C8.8 9.4 10 5.2 12 2.5z" fill="var(--flame)" stroke="var(--flame-line, none)" stroke-width="1.6"/><path d="M12 20.200c-1.8 0-3-1.2-3-2.8 0-1.9 1.8-2.8 2.6-4.4 1.900 1.300 3.4 2.7 3.4 4.5 0 1.6-1.2 2.7-3 2.7z" fill="var(--flame-in)"/></symbol>
+</svg>
 
-<main>
-  <div class="wrap hero">
-    <div>
+<header class="hero">
+  <nav class="wrap nav" aria-label="Main">
+    <a href="/" aria-label="Cupdin home"><img src="brand/wordmark-white.svg" alt="" width="116" height="36"></a>
+    <a class="pill" href="#get">Get the app</a>
+  </nav>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
       <h1>A diary for every cafe you visit.</h1>
-      <p class="sub">Log what you ordered and who you were with. Keep a weekly streak. Share a card to your story in two taps.</p>
+      <p>Log what you ordered and who you were with. Keep a weekly streak. Share a card to your story.</p>
       <div class="badges" id="get">
-        <a class="badge" href="https://apps.apple.com/app/id6816623888"><img src="badges/app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
-        <a class="badge play" data-store="play" href="https://play.google.com/store/apps/details?id=com.cupdin.cafesocial"><img src="badges/google-play.png" alt="Get it on Google Play" width="185" height="71"></a>
-      </div>
-      <p class="try" id="try">Take a look inside</p>
-      <div class="tabs" role="group" aria-labelledby="try">
-        <button type="button" class="coffee" aria-pressed="true" aria-controls="screen-log">Log a visit</button>
-        <button type="button" class="bakery" aria-pressed="false" aria-controls="screen-streak">Keep a streak</button>
-        <button type="button" class="iced" aria-pressed="false" aria-controls="screen-cafe">Cafe pages</button>
-        <button type="button" class="taro" aria-pressed="false" aria-controls="screen-share">Share it</button>
+        <a href="https://apps.apple.com/app/id6816623888"><img src="badges/app-store.svg" alt="Download on the App Store" width="156" height="52"></a>
+        <a class="play" data-store="play" href="https://play.google.com/store/apps/details?id=com.cupdin.cafesocial"><img src="badges/google-play.png" alt="Get it on Google Play" width="200" height="77"></a>
       </div>
     </div>
-    <div class="stage coffee" id="stage">
-      <div class="phone">
-        <img id="screen-log" src="screens/log.webp" width="600" height="1298" alt="Checking in: your usual order, then the cafe's menu as chips coloured by drink and food">
-        <img id="screen-streak" src="screens/streak.webp" width="600" height="1298" alt="A profile with a 6-week streak and a month calendar coloured by what was ordered" hidden>
-        <img id="screen-cafe" src="screens/cafe.webp" width="600" height="1298" alt="A cafe page with a photo, a Log a visit button, what you have had there and the menu" hidden>
-        <img id="screen-share" src="screens/share.webp" width="600" height="1298" alt="Sharing a visit: choose a card design, then send it to Instagram or Snapchat, or save it" hidden>
+
+    <!-- The month is drawn by home.js. Hidden when scripts are off. -->
+    <div class="try" id="try">
+      <div class="try-head"><h2 id="month"></h2><span>Try it</span></div>
+      <div class="week days" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div id="weeks"></div>
+      <p class="prompt" id="prompt" aria-live="polite">What did you have today? Tap one.</p>
+      <div class="chips" id="drinks">
+        <button type="button" class="chip k-coffee" data-kind="coffee" aria-pressed="false">Flat White</button>
+        <button type="button" class="chip k-iced" data-kind="iced" aria-pressed="false">Cold Brew</button>
+        <button type="button" class="chip k-matcha" data-kind="matcha" aria-pressed="false">Matcha Latte</button>
+        <button type="button" class="chip k-cooler" data-kind="cooler" aria-pressed="false">Hibiscus Cooler</button>
+        <button type="button" class="chip k-taro" data-kind="taro" aria-pressed="false">Taro Milk Tea</button>
+        <button type="button" class="chip k-cocoa" data-kind="cocoa" aria-pressed="false">Hot Chocolate</button>
+        <button type="button" class="chip k-bakery" data-kind="bakery" aria-pressed="false">Croissant</button>
       </div>
     </div>
   </div>
+</header>
 
-  <section>
+<main>
+  <section class="wrap tour" id="tour" data-in="tour">
+    <div class="tour-copy">
+      <h2 class="big" data-in="rise">Logged before the cup cools.</h2>
+      <div class="steps" id="steps">
+        <button type="button" class="step k-coffee" aria-pressed="true"><b>Tap what you had</b><span>Cupdin finds the cafe you are at. Pick from its menu, or type your order.</span></button>
+        <button type="button" class="step k-taro" aria-pressed="false"><b>Watch your month fill up</b><span>Each visit lands on your calendar in the colour of the order.</span></button>
+        <button type="button" class="step k-matcha" aria-pressed="false"><b>Remember what was good</b><span>Open a cafe and see what you had there last time.</span></button>
+      </div>
+    </div>
+    <div class="stage k-coffee" id="stage">
+      <div class="phone"><div class="track" id="track">
+        <img src="screens/check-in.webp" width="600" height="1216" loading="lazy" alt="Checking in at a cafe: your usual order, then the menu as chips coloured by drink and food">
+        <img src="screens/profile.webp" width="600" height="1216" loading="lazy" alt="A Cupdin profile with a 7-week streak and a December calendar coloured by what was ordered">
+        <img src="screens/cafe.webp" width="600" height="1216" loading="lazy" alt="A cafe page with a Log a visit button, what you have had there and the menu">
+      </div></div>
+    </div>
+  </section>
+
+  <section class="time">
     <div class="wrap">
-      <h2>From "great coffee" to a memory you can find again.</h2>
-      <div class="cards">
-        <div class="card coffee"><h3>Find the cafe</h3><p>Pick one near you, or search any cafe or restaurant.</p></div>
-        <div class="card matcha"><h3>Tap what you had</h3><p>Choose from the menu, or type what you ordered.</p></div>
-        <div class="card taro"><h3>Post it your way</h3><p>Add a photo, tag who you were with, and choose who sees it.</p></div>
+      <h2 class="big" data-in="rise"><span>Every order has its colour.</span> <span>Every mark tells the time.</span></h2>
+      <p class="lede">Your visit takes the colour of what you had, and its mark points to the hour you were there.</p>
+      <ul class="marks" id="marks">
+        <li class="k-coffee" data-in="pop"><i class="disc"><svg aria-hidden="true"><use href="#mark"/></svg></i>Flat White</li>
+        <li class="k-iced" data-in="pop"><i class="disc"><svg aria-hidden="true"><use href="#mark"/></svg></i>Cold Brew</li>
+        <li class="k-matcha" data-in="pop"><i class="disc"><svg aria-hidden="true"><use href="#mark"/></svg></i>Matcha Latte</li>
+        <li class="k-cooler" data-in="pop"><i class="disc"><svg aria-hidden="true"><use href="#mark"/></svg></i>Hibiscus Cooler</li>
+        <li class="k-taro" data-in="pop"><i class="disc"><svg aria-hidden="true"><use href="#mark"/></svg></i>Taro Milk Tea</li>
+        <li class="k-cocoa" data-in="pop"><i class="disc"><svg aria-hidden="true"><use href="#mark"/></svg></i>Hot Chocolate</li>
+        <li class="k-bakery" data-in="pop"><i class="disc"><svg aria-hidden="true"><use href="#mark"/></svg></i>Croissant</li>
+      </ul>
+      <div class="hour needs-js">
+        <label for="hour">Logged at <span id="hour-label">4 pm</span></label>
+        <input id="hour" type="range" min="7" max="22" step="1" value="16" aria-valuetext="4 pm">
+        <p>Drag to change the hour</p>
       </div>
     </div>
   </section>
 
-  <section>
+  <section class="share">
     <div class="wrap">
-      <h2>Every order has its colour.</h2>
-      <p class="lede">Coffee, matcha, a shake or a croissant: your visits and your calendar take the colour of what you had.</p>
-      <ul class="chips">
-        <li class="coffee">Flat White</li><li class="iced">Cold Brew</li><li class="matcha">Matcha Latte</li><li class="cooler">Hibiscus Cooler</li><li class="taro">Taro Milk Tea</li><li class="cocoa">Hot Chocolate</li><li class="bakery">Almond Croissant</li>
-      </ul>
+      <div class="split">
+        <h2 class="big" data-in="rise">Your story deserves better than a cup photo.</h2>
+        <p>Every visit and every month becomes a card you can post. Pick a design, then send it to Instagram or Snapchat, or save it.</p>
+      </div>
+      <div class="fan" id="fan">
+        <button type="button" data-name="The ticket" aria-label="Show The ticket"><img src="cards/ticket.webp" width="540" height="960" loading="lazy" alt=""></button>
+        <button type="button" data-name="Month in a glass" aria-label="Show Month in a glass"><img src="cards/month-in-a-glass.webp" width="540" height="960" loading="lazy" alt=""></button>
+        <button type="button" data-name="Coffee o’clock" aria-label="Show Coffee o’clock"><img src="cards/coffee-oclock.webp" width="540" height="960" loading="lazy" alt=""></button>
+        <button type="button" data-name="Cafe passport" aria-label="Show Cafe passport"><img src="cards/passport.webp" width="540" height="960" loading="lazy" alt=""></button>
+        <button type="button" data-name="The pour" aria-label="Show The pour"><img src="cards/pour.webp" width="540" height="960" loading="lazy" alt=""></button>
+        <button type="button" data-name="Guess my order" aria-label="Show Guess my order"><img src="cards/guess-my-order.webp" width="540" height="960" loading="lazy" alt=""></button>
+        <button type="button" data-name="Month in marks" aria-label="Show Month in marks"><img src="cards/month-in-marks.webp" width="540" height="960" loading="lazy" alt=""></button>
+      </div>
+      <div class="fan-nav needs-js">
+        <button type="button" id="prev" aria-label="Previous card"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <p id="card-name" aria-live="polite">Coffee o’clock</p>
+        <button type="button" id="next" aria-label="Next card"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="block">
-        <h2>A quiet record of your year in cafes.</h2>
-        <div class="cards">
-          <div class="card"><h3>Weekly streaks</h3><p>One visit a week, Monday to Sunday, keeps your streak going.</p></div>
-          <div class="card"><h3>Cards for your story</h3><p>Stamps, receipts and calendars made from your own visits.</p></div>
-          <div class="card"><h3>Your audience, your call</h3><p>Public, followers only or only you, and hide a visit from anyone.</p></div>
+  <section class="wrap blocks">
+    <div class="block streak" data-in="rise">
+      <div>
+        <h2 id="streak-title" aria-live="polite">6-week streak</h2>
+        <p>One visit a week, Monday to Sunday, keeps it going. You don’t need to go every day.</p>
+      </div>
+      <div class="needs-js">
+        <div class="flames" id="flames"></div>
+        <p class="hint">Tap a flame to skip that week.</p>
+      </div>
+    </div>
+    <div class="block audience" data-in="rise">
+      <div>
+        <h2>You choose who sees each visit.</h2>
+        <p>You can also hide a visit from particular people.</p>
+      </div>
+      <div class="needs-js">
+        <div class="people" id="people" data-audience="1" aria-hidden="true"><i>You</i><i>PR</i><i>KS</i><i>MA</i><i>JD</i><i>TN</i></div>
+        <p class="who" id="who" aria-live="polite">You and your followers can see it.</p>
+        <div class="seg" id="seg" role="group" aria-label="Audience">
+          <button type="button" aria-pressed="false" data-says="Anyone on Cupdin can see it.">Everyone</button>
+          <button type="button" aria-pressed="true" data-says="You and your followers can see it.">Followers</button>
+          <button type="button" aria-pressed="false" data-says="Only you can see it.">Only you</button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="wrap faq">
+    <h2 class="big" data-in="rise">Good questions.</h2>
+    <div id="faq">
+      <div class="qa open"><h3><button type="button" aria-expanded="true" aria-controls="a1">Which cafes can I log?<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="panel" id="a1"><div><p>Any of them. Pick one near you, or search for any cafe or restaurant by name.</p></div></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a2">Is it only for coffee?<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="panel" id="a2"><div><p>No. Matcha, milk tea, hot chocolate, juices and croissants all count, and each has its own colour.</p></div></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a3">What is the badge next to a cafe’s name?<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="panel" id="a3"><div><p>It means the visit was logged while the person was at the cafe. Your phone’s location has to be on for that.</p></div></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a4">Who can see my visits?<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="panel" id="a4"><div><p>You decide each time: everyone, your followers or only you. You can also hide a visit from particular people.</p></div></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a5">What if I miss a week?<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></h3><div class="panel" id="a5"><div><p>Your streak starts again with your next visit. The visits you have already logged stay on your calendar.</p></div></div></div>
     </div>
   </section>
 
   <section class="closing">
     <div class="wrap">
-      <div class="block">
-        <h2>Your next cafe visit is worth logging.</h2>
-        <div class="badges">
-          <a class="badge" href="https://apps.apple.com/app/id6816623888"><img src="badges/app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
-          <a class="badge play" data-store="play" href="https://play.google.com/store/apps/details?id=com.cupdin.cafesocial"><img src="badges/google-play.png" alt="Get it on Google Play" width="185" height="71"></a>
-        </div>
+      <h2 data-in="rise">Your next cafe visit is worth logging.</h2>
+      <div class="badges">
+        <a href="https://apps.apple.com/app/id6816623888"><img src="badges/app-store.svg" alt="Download on the App Store" width="156" height="52"></a>
+        <a class="play" data-store="play" href="https://play.google.com/store/apps/details?id=com.cupdin.cafesocial"><img src="badges/google-play.png" alt="Get it on Google Play" width="200" height="77"></a>
+      </div>
+      <div class="balls" data-in="roll" aria-hidden="true">
+        <i class="disc k-coffee"><svg><use href="#mark"/></svg></i><i class="disc k-iced"><svg><use href="#mark"/></svg></i><i class="disc k-matcha"><svg><use href="#mark"/></svg></i><i class="disc k-cooler"><svg><use href="#mark"/></svg></i><i class="disc k-taro"><svg><use href="#mark"/></svg></i><i class="disc k-cocoa"><svg><use href="#mark"/></svg></i><i class="disc k-bakery"><svg><use href="#mark"/></svg></i>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <div><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms &amp; conditions</a><a href="mailto:hello@cupdin.com">hello@cupdin.com</a></div>
-    <span>© 2026 Cupdin. Made in Hyderabad.</span>
+<footer class="wrap">
+  <div class="foot">
+    <img src="brand/wordmark.svg" alt="Cupdin" width="116" height="36">
+    <div class="foot-links"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms &amp; conditions</a><a href="mailto:hello@cupdin.com">Run a cafe? hello@cupdin.com</a></div>
   </div>
-  <p class="wrap marks">Apple, the Apple logo and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  <p>© 2026 Cupdin. Made in Hyderabad.</p>
+  <p class="marks-note">Apple, the Apple logo and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
 </footer>
 
-<script>
-  var tabs = document.querySelectorAll('.tabs button');
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      tabs.forEach(function (other) {
-        var on = other === tab;
-        other.setAttribute('aria-pressed', String(on));
-        document.getElementById(other.getAttribute('aria-controls')).hidden = !on;
-      });
-      document.getElementById('stage').className = 'stage ' + tab.className;
-    });
-  });
-</script>
+<script src="home.js"></script>
+<script src="scroll.js"></script>
 </body>
 </html>

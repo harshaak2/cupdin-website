@@ -1,0 +1,43 @@
+/* Scroll motion for the home page. scroll.js adds these classes; without it nothing here applies.
+   To remove the whole effect, delete the scroll.css and scroll.js lines in index.html. */
+
+/* Coloured bands arrive as rounded cards and widen to the edges. --in runs from 0 to 1. */
+.sx :is(.time, .share, .closing) {
+  clip-path: inset(0 calc((1 - var(--in, 1)) * 5%) round calc((1 - var(--in, 1)) * 56px));
+}
+
+/* The hero falls behind as you leave it (side-by-side layout only). --out runs from 0 to 1. */
+@media (min-width: 860px) {
+  .sx .hero-copy { transform: translateY(calc(var(--out, 0) * 110px)); opacity: calc(1 - var(--out, 0) * .7); }
+  .sx .try { transform: translateY(calc(var(--out, 0) * -48px)) scale(calc(1 - var(--out, 0) * .05)); }
+}
+
+/* The share cards start as a stack and fan out. */
+.sx .fan button {
+  transform: translateX(calc(-50% + var(--d, 0) * var(--open, 1) * 60%)) translateY(calc(var(--a, 0) * var(--a, 0) * var(--open, 1) * 1.6%)) rotate(calc(var(--d, 0) * var(--open, 1) * 5deg)) scale(calc(1 - var(--a, 0) * .1));
+}
+.sx .fan.opening button { transition: none; }
+
+/* The tour holds still while scrolling turns its three screens. */
+.tour-pin { display: contents; }
+.sx .tour.pinned { display: block; height: 320vh; padding-top: 0; padding-bottom: 0; }
+.sx .pinned .tour-pin {
+  position: sticky; top: 0; height: 100vh; height: 100svh;
+  display: flex; align-items: center; justify-content: center; gap: clamp(36px, 6vw, 96px);
+}
+.sx .pinned .tour-copy, .sx .pinned .stage { flex: 1 1 0; }
+.sx .pinned .stage { padding-top: 28px; padding-bottom: 28px; }
+.sx .pinned .phone { width: min(300px, 38vh); }
+
+@media (max-width: 859px) {
+  .sx .pinned .tour-pin { flex-direction: column; gap: 14px; }
+  .sx .pinned .tour-copy, .sx .pinned .stage { flex: 0 0 auto; width: 100%; }
+  .sx .pinned .big { font-size: 34px; }
+  .sx .pinned .steps { margin-top: 14px; }
+  .sx .pinned .step { padding: 14px 18px; border-radius: 20px; }
+  .sx .pinned .step[aria-pressed="false"] { display: none; }
+  .sx .pinned .step b { font-size: 22px; }
+  .sx .pinned .step span { font-size: 15px; }
+  .sx .pinned .stage { padding-top: 16px; padding-bottom: 16px; border-radius: 32px; }
+  .sx .pinned .phone { width: min(240px, 26vh); border-width: 6px; border-radius: 32px; }
+}
