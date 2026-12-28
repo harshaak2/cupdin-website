@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 
+# Gemini may use this site. Cloudflare adds a Disallow for this token above; when an
+# Allow and a Disallow match equally, Google follows the Allow.
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://cupdin.com/sitemap.xml
