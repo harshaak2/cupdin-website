@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get Cupdin</title>
+<script src="/analytics.js"></script>
 <script>
   // One link for every platform: Android goes to Google Play, iPhone and iPad go to the App Store.
   // Anything else (desktop) stays here and sees both badges.
@@ -12,8 +13,15 @@
     var play = 'https://play.google.com/store/apps/details?id=com.cupdin.cafesocial';
     var apple = 'https://apps.apple.com/app/id6816623888';
     var iPadOS = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
-    if (/Android/i.test(ua)) location.replace(play);
-    else if (/iPhone|iPad|iPod/i.test(ua) || iPadOS) location.replace(apple);
+    var android = /Android/i.test(ua);
+    if (!android && !/iPhone|iPad|iPod/i.test(ua) && !iPadOS) return;
+    var ga = window.cupdin; // missing if a blocker stopped analytics.js
+    var url = android ? (ga ? ga.playUrl(play) : play) : apple;
+    var gone = false;
+    function go() { if (!gone) { gone = true; location.replace(url); } }
+    if (!ga) return go();
+    ga.storeClick(android ? 'google_play' : 'app_store', 'get_redirect', go);
+    setTimeout(go, 900); // never wait on analytics
   })();
 </script>
 <meta name="robots" content="noindex">
