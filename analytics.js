@@ -41,6 +41,17 @@
 
   window.cupdin = { playUrl: playUrl, storeClick: storeClick };
 
+  // How far down a page people get. Analytics itself only records 90%.
+  var marks = [25, 50, 75];
+  function depth() {
+    var page = document.documentElement, room = page.scrollHeight - window.innerHeight;
+    // A page that fits on the screen has nothing to scroll.
+    if (room < window.innerHeight / 2) return;
+    var seen = (window.scrollY + window.innerHeight) / page.scrollHeight * 100;
+    while (marks.length && seen >= marks[0]) gtag('event', 'scroll_depth', { percent_scrolled: marks.shift() });
+  }
+  window.addEventListener('scroll', function () { if (window.scrollY > 0) depth(); }, { passive: true });
+
   document.addEventListener('DOMContentLoaded', function () {
     [].forEach.call(document.querySelectorAll('a[href*="play.google.com/store/apps"]'), function (a) { a.href = playUrl(a.href); });
   });
